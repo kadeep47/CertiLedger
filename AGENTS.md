@@ -1,0 +1,25 @@
+# CertiLedger: guide for AI agents
+
+Shared rules: [kadeep47/agents-workflow](https://github.com/kadeep47/agents-workflow) `AGENTS.md` (a private rule book; if you can't open it, the rules below are enough to work here). This file adds what is specific to this repo and wins on conflicts.
+
+## What this is
+Ethereum smart contracts (Solidity, Truffle) for issuing and verifying digital certificates, in several variants: simple storage, IPFS, access control, PDF storage, role-based access and multi-signature approval. The deployed examples were on the Goerli testnet, which is now shut down.
+
+## Layout
+- `contracts/`: Solidity contracts, one file per variant.
+- `migrations/`, `truffle.js`: deployment.
+- `build/contracts/`: compiled artifacts.
+- `model/`, `app.json`: app model and config.
+
+## Commands
+- Install: `npm ci`
+- Local chain: `npm run ganache`
+- Deploy locally: `npm run contract-deploy`
+- Test: `npm test` (expects a `test/` folder, which is not in the repo yet)
+
+## Repo rules
+1. Test first; contract changes need a Truffle test before they're done.
+2. Public repo: anyone can read it. Never commit secrets, `.env` files, personal data or employer code, and open a PR for every change; the owner reviews and merges.
+3. Never commit private keys, mnemonics or RPC URLs with API keys; use `.env` and keep a `.env.example`.
+4. Testnets and local chains only; never deploy to mainnet.
+5. The default branch is `master`. Branch per change named `<type>/<YYYY-MM-DD>_master/<short-description>`, PR into `master`.
