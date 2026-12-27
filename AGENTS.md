@@ -23,3 +23,7 @@ Ethereum smart contracts (Solidity, Truffle) for issuing and verifying digital c
 3. Never commit private keys, mnemonics or RPC URLs with API keys; use `.env` and keep a `.env.example`.
 4. Testnets and local chains only; never deploy to mainnet.
 5. The default branch is `master`. Branch per change named `<type>/<YYYY-MM-DD>_master/<short-description>`, PR into `master`.
+
+## TODO
+
+`TODO.md` tracks this repo's feature and implementation work. Check it before starting work, and keep it current: every entry says why it is needed, when it is needed, and its timeline.
