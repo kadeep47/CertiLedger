@@ -1,4 +1,7 @@
-pragma solidity ^0.4.24;
+// SPDX-License-Identifier: GPL-3.0
+
+pragma solidity ^0.8.2;
+
 
 contract Certification {
     constructor() public {}
@@ -24,12 +27,7 @@ contract Certification {
         }
     }
 
-    function generateCertificate(
-        string memory _id,
-        string memory _candidate_name,
-        string memory _org_name, 
-        string memory _course_name, 
-        uint256 _expiration_date) public {
+    function generateCertificate( string memory _id,string memory _candidate_name,string memory _org_name, string memory _course_name, uint256 _expiration_date) public {
         bytes32 byte_id = stringToBytes32(_id);
         require(certificates[byte_id].expiration_date == 0, "Certificate with given id already exists");
         certificates[byte_id] = Certificate(_candidate_name, _org_name, _course_name, _expiration_date);
@@ -41,5 +39,5 @@ contract Certification {
         Certificate memory temp = certificates[byte_id];
         require(temp.expiration_date != 0, "No data exists");
         return (temp.candidate_name, temp.org_name, temp.course_name, temp.expiration_date);
-    }
+    }z
 }
