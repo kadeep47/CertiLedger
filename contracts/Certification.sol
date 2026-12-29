@@ -4,8 +4,6 @@ pragma solidity ^0.8.2;
 
 
 contract Certification {
-    constructor() public {}
-
     struct Certificate {
         string candidate_name;
         string org_name;
@@ -39,5 +37,5 @@ contract Certification {
         Certificate memory temp = certificates[byte_id];
         require(temp.expiration_date != 0, "No data exists");
         return (temp.candidate_name, temp.org_name, temp.course_name, temp.expiration_date);
-    }z
+    }
 }

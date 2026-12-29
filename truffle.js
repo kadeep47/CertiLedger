@@ -1,11 +1,13 @@
 // Allows us to use ES6 in our migrations and tests.
-// sample code--  used from Dapp university (youtube channel )
-// using sample truffle account to transact 
-
+// Sample setup based on Dapp University tutorials.
 
 require("babel-register");
 const HDWalletProvider = require("truffle-hdwallet-provider");
 require("dotenv").config();
+
+const localEndpoint = process.env.LOCAL_ENDPOINT || "http://127.0.0.1:8545";
+const localUrl = new URL(localEndpoint);
+
 module.exports = {
   networks: {
     rinkeby: {
@@ -18,9 +20,9 @@ module.exports = {
       network_id: 4
     },
     development: {
-      host: process.env.LOCAL_ENDPOINT.split(":")[1].slice(2),
-      port: process.env.LOCAL_ENDPOINT.split(":")[2],
-      network_id: process.env.NETWORK_ID
+      host: localUrl.hostname,
+      port: Number(localUrl.port) || 8545,
+      network_id: process.env.NETWORK_ID || "*"
     }
   }
 };

@@ -49,13 +49,10 @@ contract POI
   return time[root];
 }
 
-  function setRoot(bytes32 root, bytes32 name)public only Owner payable
+  function setRoot(bytes32 root, bytes32 name) public onlyOwner payable
   {
     require(roots[root]==0x0);
     roots[root]=name;
     time[root]=now;
-  }
-
-
-
+  }
 }

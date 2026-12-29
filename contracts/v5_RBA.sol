@@ -69,14 +69,11 @@ contract Certification {
     function generateCertificate(string memory _id, address _candidate_name, address  _org_name, string memory _course_name, uint256 _expiration_date, string memory _ipfsLink) public {
         bytes32 byte_id = stringToBytes32(_id);
         require(certificates[byte_id].expiration_date == 0, "Certificate with given id already exists");
-        owner = _candidate_name;
-        adminRole = _candidate_name;
         certificates[byte_id] = Certificate(_candidate_name, _org_name, _course_name, _expiration_date, _ipfsLink, false, address(0));
         emit certificateGenerated(byte_id);
     }
 
     function lock(bytes32 byte_id, address _unlockerAddress) public {
-        // bytes32 byte_id = stringToBytes32(_id);
         require(certificates[byte_id].expiration_date != 0, "Certificate does not exist");
         require(msg.sender == certificates[byte_id].candidate_address || msg.sender == certificates[byte_id].org_address, "Not authorized to lock the certificate");
         require(!certificates[byte_id].isLocked, "Certificate is already locked");
@@ -86,7 +83,6 @@ contract Certification {
     }
 
     function unlock(bytes32 byte_id) public {
-        // bytes32 byte_id = stringToBytes32(_id);
         require(certificates[byte_id].expiration_date != 0, "Certificate does not exist");
         require(certificates[byte_id].isLocked, "Certificate is not locked");
         require(msg.sender == certificates[byte_id].unlocker || msg.sender == owner, "Not authorized to unlock the certificate");
@@ -97,7 +93,6 @@ contract Certification {
     }
 
     function getData(bytes32 byte_id) public view returns (address candi ,address org, string memory, uint256, string memory) {
-        // bytes32 byte_id = stringToBytes32(_id);
         Certificate memory temp = certificates[byte_id];
         require(temp.expiration_date != 0, "No data exists");
 

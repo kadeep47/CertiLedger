@@ -1,0 +1,21 @@
+# Secrets and private notes
+.env*
+!.env.example
+.vault/
+*.local.md
+.claude/settings.local.json
+
+# Dependencies, caches and logs
+node_modules/
+coverage/
+*.log
+
+# Media goes to R2 or Drive; commit the recipe instead
+*.mp4
+*.mov
+*.webm
+*.mkv
+/renders/
+/exports/
+
+.DS_Store
