@@ -3,8 +3,6 @@
 pragma solidity ^0.8.2;
 
 contract Certification {
-    // constructor() public {}
-
     struct Certificate {
         string candidate_name;
         string org_name;
@@ -30,11 +28,6 @@ contract Certification {
     function generateCertificate(string memory _id, string memory _candidate_name, string memory _org_name, string memory _course_name, uint256 _expiration_date, string memory _largeString) public {
         bytes32 byte_id = stringToBytes32(_id);
         require(certificates[byte_id].expiration_date == 0, "Certificate with given id already exists");
-
-        for (uint256 i = 0; i < 10000; i++) {
-            uint256 temp = i * 2;
-            temp = temp + 1;
-        }
 
         certificates[byte_id] = Certificate(_candidate_name, _org_name, _course_name, _expiration_date, _largeString);
         emit certificateGenerated(byte_id);
